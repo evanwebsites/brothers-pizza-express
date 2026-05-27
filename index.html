@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brother's Pizza Express | Houston, TX | NY Style Pizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0221f;
+    --red-dark: #8f1614;
+    --red-light: #e03330;
+    --green: #1a5c2a;
+    --green-light: #2a8040;
+    --white: #ffffff;
+    --cream: #fdf8f2;
+    --warm: #faf6f0;
+    --text: #1a1208;
+    --muted: #666;
+    --border: rgba(0,0,0,0.09);
+    --yellow: #f5c842;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--warm); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--red); height: 64px; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 4px solid var(--green);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-logo { font-family: 'Oswald', sans-serif; color: var(--white); font-size: 1.2rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta { background: var(--white) !important; color: var(--red) !important; padding: 0.4rem 1.1rem; border-radius: 2px; font-weight: 700 !important; }
+  .nav-cta:hover { background: var(--yellow) !important; color: var(--red-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--red);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding-top: 64px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 60%, rgba(26,92,42,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 30%, rgba(0,0,0,0.2) 0%, transparent 50%),
+      repeating-linear-gradient(135deg, transparent, transparent 30px, rgba(255,255,255,0.02) 30px, rgba(255,255,255,0.02) 31px);
+  }
+  .hero-wave { position: absolute; bottom: 0; left: 0; right: 0; }
+  .hero-wave svg { display: block; width: 100%; }
+  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 3rem 1.5rem 6rem; animation: fadeUp 0.9s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-pizza { font-size: 5rem; margin-bottom: 0.5rem; display: block; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .hero-eyebrow {
+    display: inline-block; background: var(--green); color: var(--white);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0.3rem 1.2rem; margin-bottom: 1.25rem; border-radius: 1px;
+  }
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    color: var(--white); line-height: 0.95; letter-spacing: 0.03em;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3); margin-bottom: 0.5rem;
+  }
+  .hero-title .green { color: #7eda95; }
+  .hero-subtitle { font-size: clamp(0.9rem, 2vw, 1.1rem); color: rgba(255,255,255,0.75); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem; }
+  .hero-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2.5rem; }
+  .badge { border: 1px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.9); padding: 0.35rem 0.9rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; border-radius: 1px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-white { background: var(--white); color: var(--red); padding: 0.85rem 2rem; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-white:hover { background: var(--yellow); transform: translateY(-2px); }
+  .btn-green { background: var(--green); color: var(--white); padding: 0.85rem 2rem; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 2px solid var(--green-light); cursor: pointer; border-radius: 2px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-green:hover { background: var(--green-light); transform: translateY(-2px); }
+
+  /* STATS */
+  .stats-bar { background: var(--green); padding: 1.25rem 2rem; display: flex; justify-content: center; border-top: 3px solid var(--white); border-bottom: 3px solid var(--white); }
+  .stats-inner { display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Oswald', sans-serif; font-size: 2rem; color: var(--white); line-height: 1; }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 0.1rem; font-weight: 600; }
+  .stat-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.3); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--red); color: var(--white); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--text); line-height: 1; letter-spacing: 0.03em; margin-bottom: 1rem; }
+  .section-title .red { color: var(--red); }
+  .divider { width: 48px; height: 4px; background: var(--red); margin-bottom: 1.5rem; }
+
+  /* ABOUT */
+  .about-section { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.1rem; font-size: 1rem; }
+  .pizza-card { background: var(--red); border: 4px solid var(--green); padding: 2.5rem 2rem; text-align: center; position: relative; }
+  .pizza-card-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .pizza-card-quote { color: rgba(255,255,255,0.85); font-style: italic; font-size: 0.97rem; line-height: 1.75; margin-bottom: 1rem; }
+  .pizza-card-attr { color: var(--yellow); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .chip { background: var(--red); color: var(--white); font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.8rem; border-left: 3px solid var(--green); }
+
+  /* MENU */
+  .menu-section { background: var(--text); }
+  .menu-section .section-title { color: var(--white); }
+  .menu-disclaimer { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 0.9rem 1.25rem; font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 2.5rem; }
+  .menu-disclaimer strong { color: var(--yellow); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .menu-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-top: 4px solid var(--red); border-radius: 2px; overflow: hidden; transition: background 0.2s; }
+  .menu-card:hover { background: rgba(255,255,255,0.08); }
+  .menu-card-head { background: rgba(192,34,31,0.25); padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .menu-icon { font-size: 1.6rem; }
+  .menu-cat { font-family: 'Oswald', sans-serif; color: var(--yellow); font-size: 1.1rem; letter-spacing: 0.05em; }
+  .menu-items { padding: 0.5rem 1.25rem 1rem; }
+  .menu-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.6rem 0; border-bottom: 1px dashed rgba(255,255,255,0.07); gap: 0.5rem; }
+  .menu-item:last-child { border-bottom: none; }
+  .item-name { color: rgba(255,255,255,0.9); font-weight: 600; font-size: 0.92rem; }
+  .item-desc { color: rgba(255,255,255,0.4); font-size: 0.78rem; margin-top: 0.12rem; font-weight: 300; line-height: 1.4; }
+  .item-price { color: var(--yellow); font-weight: 700; font-size: 0.92rem; white-space: nowrap; padding-top: 1px; }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .review-card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--red); padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .stars { color: var(--red); font-size: 1rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .review-text { color: var(--muted); font-size: 0.95rem; line-height: 1.75; font-style: italic; margin-bottom: 1rem; }
+  .review-author { color: var(--text); font-weight: 700; font-size: 0.88rem; }
+  .review-source { color: #999; font-size: 0.76rem; margin-top: 0.15rem; }
+  .ratings-row { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed rgba(0,0,0,0.08); }
+  .rating-box { text-align: center; }
+  .rating-big { font-family: 'Oswald', sans-serif; font-size: 2.5rem; color: var(--red); line-height: 1; }
+  .rating-lbl { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* HOURS */
+  .hours-section { background: var(--text); }
+  .hours-section .section-title { color: var(--white); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .hours-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; }
+  .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .hours-table td { padding: 0.7rem 0; font-size: 0.93rem; }
+  .hours-table td:first-child { color: rgba(255,255,255,0.55); font-weight: 500; }
+  .hours-table td:last-child { text-align: right; color: var(--white); font-weight: 600; }
+  .hours-table .closed td { color: rgba(255,255,255,0.25) !important; }
+  .hours-table .closed td:last-child { color: var(--red) !important; }
+  .loc-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--red); padding: 1.5rem; margin-top: 1.25rem; }
+  .loc-row { display: flex; gap: 0.75rem; margin-bottom: 0.6rem; font-size: 0.93rem; color: rgba(255,255,255,0.75); align-items: flex-start; }
+  .loc-icon { color: var(--red-light); flex-shrink: 0; }
+  .loc-row a { color: var(--yellow); text-decoration: none; }
+  .loc-row a:hover { text-decoration: underline; }
+  .amenities { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .amenity { background: rgba(192,34,31,0.2); border: 1px solid rgba(192,34,31,0.4); color: rgba(255,255,255,0.8); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* FOOTER */
+  footer { background: #0a0a0a; border-top: 5px solid var(--red); padding: 3rem 2rem 1.5rem; text-align: center; }
+  .footer-pizza { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+  .footer-logo { font-family: 'Oswald', sans-serif; color: var(--white); font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+  .footer-sub { color: rgba(255,255,255,0.3); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .footer-line { width: 60px; height: 3px; background: var(--red); margin: 0 auto 1.5rem; }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.78rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-copy { color: rgba(255,255,255,0.15); font-size: 0.72rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.25rem; line-height: 1.7; }
+
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid, .info-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .stats-inner { gap: 1.5rem; }
+    .stat-sep { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🍕 Brother's Pizza Express</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="tel:2815170080" class="nav-cta">📞 Order Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <span class="hero-pizza">🍕</span>
+    <div class="hero-eyebrow">Northwest Houston · Est. 32+ Years</div>
+    <h1 class="hero-title">BROTHER'S<br>PIZZA <span class="green">EXPRESS</span></h1>
+    <p class="hero-subtitle">Homemade New York Style Pizza · Houston, TX</p>
+    <div class="hero-badges">
+      <span class="badge">🍕 Fresh Homemade Dough Daily</span>
+      <span class="badge">Dine-In & Delivery</span>
+      <span class="badge">4.4★ Rated</span>
+      <span class="badge">997+ Reviews</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-white">View Full Menu</a>
+      <a href="tel:2815170080" class="btn-green">📞 (281) 517-0080</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,40 L1440,80 L0,80 Z" fill="#fdf8f2"/>
+    </svg>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">32+</div><div class="stat-label">Years in Business</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">4.4★</div><div class="stat-label">Restaurant Guru</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">997+</div><div class="stat-label">Reviews</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">96/100</div><div class="stat-label">Health Score</div></div>
+  </div>
+</div>
+
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-in">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title">Houston's <span class="red">Best</span> NY Style Pizza</h2>
+        <div class="divider"></div>
+        <p>Brother's Pizza Express has been serving Houston the real deal for over 32 years. Our dough is made fresh in-house every single day, and our famous Brothers sauce has been perfected over decades of pizza-making tradition.</p>
+        <p>Located on Mills Road in Northwest Houston, we've built a loyal following of customers who know that when it comes to New York style pizza in Houston, nothing else comes close. From our perfectly crispy crust to our generous toppings — every pie that comes out of our oven is made with love.</p>
+        <p>Beyond pizza we also serve fresh salads, classic Italian entrees, calzones, strombolis, subs and more. Dine-in, take-out, or delivery — we've got you covered.</p>
+        <div class="chips">
+          <span class="chip">✅ Fresh Homemade Dough Daily</span>
+          <span class="chip">✅ Dine-In Available</span>
+          <span class="chip">✅ Delivery & Take-Out</span>
+          <span class="chip">✅ Kids Menu</span>
+          <span class="chip">✅ Lunch Specials</span>
+          <span class="chip">✅ Credit Cards Accepted</span>
+        </div>
+        <a href="tel:2815170080" class="btn-white" style="margin-top:1.75rem; display:inline-block; background:var(--red); color:#fff;">📞 Call: (281) 517-0080</a>
+      </div>
+      <div class="pizza-card fade-in">
+        <div class="pizza-card-icon">🍕</div>
+        <p class="pizza-card-quote">"Being from NYC, Brothers Pizza is a blessing for me here in Houston! Definitely the best pizza here in Houston area! My taste buds were excited just when I opened the box and went through the roof on the first bite."</p>
+        <div class="pizza-card-attr">— DoorDash Verified Review</div>
+        <br>
+        <p class="pizza-card-quote">"By far the best NY style pizza I've been to here in Houston. The owner is super nice and even brings your food to the table personally."</p>
+        <div class="pizza-card-attr">— Google Verified Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-tag" style="background:var(--yellow);color:var(--text);">Full Menu</span>
+      <h2 class="section-title" style="color:#fff;">Fresh <span style="color:var(--yellow)">Homemade</span> Every Day</h2>
+      <div class="divider" style="background:var(--yellow);"></div>
+      <div class="menu-disclaimer">
+        <strong>📋 Menu & Pricing:</strong> All prices sourced from Slice.com (verified public listing). Prices are set directly by the restaurant and subject to change. Please call <strong>(281) 517-0080</strong> to confirm current pricing.
+      </div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🍕</div><div class="menu-cat">NY Style Pizza</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Create Your Own Pizza</div><div class="item-desc">Classic cheese or create your own</div></div><div class="item-price">$12.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Deluxe Pizza</div><div class="item-desc">Brothers sauce, mushrooms, onions, olives, peppers, pepperoni, Canadian bacon, beef sausage, extra mozzarella</div></div><div class="item-price">$19.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Meat Lovers Pizza</div><div class="item-desc">Brothers sauce, Italian sausage, pepperoni, Canadian bacon, beef sausage & extra mozzarella</div></div><div class="item-price">$19.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Margarita Pizza</div><div class="item-desc">Brothers sauce, mozzarella cheese, tomato & basil</div></div><div class="item-price">$19.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Spinach, Tomato & Garlic</div><div class="item-desc">Olive oil, spinach, tomato, garlic, mozzarella</div></div><div class="item-price">$19.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Veggie Lovers Pizza</div><div class="item-desc">Brothers sauce, mushrooms, onions, olives, peppers & extra mozzarella</div></div><div class="item-price">$19.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Buffalo Chicken Pizza</div><div class="item-desc">Breaded buffalo chicken, ranch, buffalo sauce & mozzarella</div></div><div class="item-price">$19.00</div></div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🥗</div><div class="menu-cat">Appetizers & Salads</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Fried Cheese</div></div><div class="item-price">$7.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Meatballs</div></div><div class="item-price">$8.25</div></div>
+          <div class="menu-item"><div><div class="item-name">Chicken Tenders</div></div><div class="item-price">$8.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Chicken Wings</div></div><div class="item-price">$13.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Garlic Cheese Bread</div></div><div class="item-price">$5.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Garlic Bread</div></div><div class="item-price">$4.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Fried Mushrooms</div></div><div class="item-price">$8.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Cold Antipasto Salad</div><div class="item-desc">Iceberg & romaine, pepperoni, ham, provolone, salami, mushrooms, tomato, peppers, olives & mozzarella</div></div><div class="item-price">$9.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Dinner Salad</div><div class="item-desc">Lettuce, tomato, pepperoni, black olives, mozzarella & salami</div></div><div class="item-price">$4.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Caesar Salad</div></div><div class="item-price">$4.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Greek Salad</div></div><div class="item-price">$4.75</div></div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🥙</div><div class="menu-cat">Calzones, Strombolis & Subs</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Calzone</div><div class="item-desc">Baked crescent pocket with mozzarella, ricotta & ham</div></div><div class="item-price">$11.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Stromboli</div><div class="item-desc">Baked pocket with mozzarella, Italian sausage, pepperoni & green peppers</div></div><div class="item-price">$11.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Meatball Sub</div><div class="item-desc">Meatballs, marinara sauce, mozzarella</div></div><div class="item-price">$10.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Chicken Parmesan Sub</div><div class="item-desc">Breaded chicken, marinara, mozzarella</div></div><div class="item-price">$11.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Philly Cheesesteak</div><div class="item-desc">Sliced beef, bell peppers, onions, mushrooms & mozzarella in a 9" sub</div></div><div class="item-price">$11.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Italian Sausage Sub</div><div class="item-desc">Italian sausage, marinara, mozzarella</div></div><div class="item-price">$10.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Cold Sub</div><div class="item-desc">Ham, salami, provolone, lettuce, tomato & Italian dressing</div></div><div class="item-price">$10.50</div></div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🍝</div><div class="menu-cat">Entrees</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Chicken Parmesan</div><div class="item-desc">Breaded chicken in marinara, mozzarella · w/ garlic bread & salad</div></div><div class="item-price">$15.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Lasagna</div><div class="item-desc">Two layers ricotta & two layers fresh ground meat · w/ garlic bread & salad</div></div><div class="item-price">$13.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Spaghetti with Meatballs</div><div class="item-desc">Spaghetti, meatballs & marinara · w/ garlic bread & salad</div></div><div class="item-price">$12.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Spaghetti with Italian Sausage</div><div class="item-desc">Spaghetti, Italian sausage & marinara · w/ garlic bread & salad</div></div><div class="item-price">$12.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Cheese Ravioli</div><div class="item-desc">Cheese-filled pasta baked in marinara & mozzarella · w/ garlic bread & salad</div></div><div class="item-price">$12.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Kid's Pasta</div><div class="item-desc">Pasta with two meatballs, marinara & garlic bread</div></div><div class="item-price">$7.00</div></div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🍕</div><div class="menu-cat">Lunch Slices (11AM–2PM)</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Cheese Pizza Slice</div></div><div class="item-price">$3.00</div></div>
+          <div class="menu-item"><div><div class="item-name">One Topping Slice</div></div><div class="item-price">$3.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Two Topping Slice</div></div><div class="item-price">$4.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Deluxe Pizza Slice</div></div><div class="item-price">$4.50</div></div>
+          <div class="menu-item"><div><div class="item-name">Custom Slice (3 toppings)</div></div><div class="item-price">$5.00</div></div>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="menu-card-head"><div class="menu-icon">🍰</div><div class="menu-cat">Desserts & Drinks</div></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Cheesecake</div></div><div class="item-price">$4.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Tiramisu</div></div><div class="item-price">$5.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Cannoli</div></div><div class="item-price">$4.00</div></div>
+          <div class="menu-item"><div><div class="item-name">Soda</div></div><div class="item-price">$2.75</div></div>
+          <div class="menu-item"><div><div class="item-name">Ranch Dressing</div></div><div class="item-price">$1.25</div></div>
+          <div class="menu-item"><div><div class="item-name">Marinara Sauce</div></div><div class="item-price">$1.75</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-tag">What People Are Saying</span>
+      <h2 class="section-title">Real <span class="red">Houston</span> Reviews</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Being from NYC, Brothers Pizza is a blessing for me here in Houston! Definitely the best pizza here in Houston area! My taste buds were excited just when I opened the box and went through the roof of my mouth on the first bite. HIGHLY RECOMMEND"</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">DoorDash · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"By far the best NY style pizza I've been to here in Houston. The owner is super nice and even brings your food to the table personally. Very clean, friendly staff, food comes out quick and is piping hot."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">Google · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Brothers Pizza Express is much more than pizza. The pizzas are perfectly crisp and loaded with fresh ingredients. Portions are generous and prices are reasonable, making it a great value for the quality and quantity of food."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">Restaurantji · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The staff at Brothers Pizza Express are consistently friendly, welcoming, and attentive, creating a home-like atmosphere that makes customers feel like family. Many reviews mention the excellent customer service and the clean environment."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">Restaurantji · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"There is absolutely no comparison with any of the chains for all-out flavor. A perfect combination of specially created crust, sauce, cheese and fresh ingredients. It is worth checking out, if for no other reason than the best tasting pizza in Houston."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">TripAdvisor · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The spaghetti dishes, especially the spaghetti with meatballs, are highly praised, often served with garlic bread and a fresh, crunchy salad. Customers often find themselves returning multiple times, craving the tasty food and friendly service."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">Restaurantji · Verified Review</div>
+      </div>
+    </div>
+    <div class="ratings-row fade-in">
+      <div class="rating-box"><div class="rating-big">4.4</div><div class="rating-lbl">Restaurant Guru</div></div>
+      <div class="rating-box"><div class="rating-big">997+</div><div class="rating-lbl">Total Reviews</div></div>
+      <div class="rating-box"><div class="rating-big">96/100</div><div class="rating-lbl">Health Score</div></div>
+      <div class="rating-box"><div class="rating-big">#87</div><div class="rating-lbl">of 2136 Pizza Places</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="hours" class="hours-section">
+  <div class="container">
+    <div class="info-grid">
+      <div class="fade-in">
+        <span class="section-tag" style="background:var(--yellow);color:var(--text);">Hours</span>
+        <h2 class="section-title">When We're <span style="color:var(--yellow)">Open</span></h2>
+        <div class="divider" style="background:var(--yellow);"></div>
+        <table class="hours-table">
+          <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Thursday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Friday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Sunday</td><td>12:00 PM – 8:00 PM</td></tr>
+        </table>
+        <p style="color:rgba(255,255,255,0.4); font-size:0.82rem; margin-top:1rem;">🕐 Lunch slices available 11:00 AM – 2:00 PM only</p>
+        <div class="amenities">
+          <span class="amenity">✅ Dine-In</span>
+          <span class="amenity">✅ Take-Out</span>
+          <span class="amenity">✅ Delivery</span>
+          <span class="amenity">✅ Kids Menu</span>
+          <span class="amenity">✅ Credit Cards</span>
+          <span class="amenity">✅ Wheelchair Accessible</span>
+          <span class="amenity">❌ No Reservations — Walk-In Only</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <span class="section-tag" style="background:var(--yellow);color:var(--text);">Location</span>
+        <h2 class="section-title">Find <span style="color:var(--yellow)">Us</span></h2>
+        <div class="divider" style="background:var(--yellow);"></div>
+        <div class="loc-card">
+          <div class="loc-row"><span class="loc-icon">📍</span>9719 Mills Rd, Houston, TX 77070</div>
+          <div class="loc-row"><span class="loc-icon">📞</span><a href="tel:2815170080">(281) 517-0080</a></div>
+          <div class="loc-row"><span class="loc-icon">🚗</span>Northwest Houston · Near FM 1960</div>
+          <div class="loc-row"><span class="loc-icon">🌐</span><a href="http://brotherspizzaexpressmills.com" target="_blank">brotherspizzaexpressmills.com</a></div>
+        </div>
+        <a href="https://maps.google.com/?q=9719+Mills+Rd+Houston+TX+77070" target="_blank" class="btn-white" style="margin-top:1.5rem; display:inline-block; background:var(--red); color:#fff; border:none;">📍 Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-pizza">🍕</span>
+  <div class="footer-logo">BROTHER'S PIZZA EXPRESS</div>
+  <div class="footer-sub">9719 Mills Rd · Houston, TX 77070 · Est. 32+ Years</div>
+  <div class="footer-line"></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#hours">Hours</a>
+    <a href="tel:2815170080">Order Now</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Brother's Pizza Express · Houston, TX<br>
+    Menu prices sourced from Slice.com public listing and subject to change — please call (281) 517-0080 to confirm.
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
